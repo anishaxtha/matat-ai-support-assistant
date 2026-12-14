@@ -2,7 +2,7 @@
 from ingest import document_loader
 
 
-def split_text(text, chunk_size=500, overlap=50):
+def split_text(text, chunk_size=100, overlap=20):
     words = text.split()
     chunks = []
 
