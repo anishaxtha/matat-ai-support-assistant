@@ -3,18 +3,26 @@ from ingest import document_loader
 
 
 def split_text(text, chunk_size=100, overlap=20):
-    words = text.split()
+    paragraphs = text.split("\n\n")
     chunks = []
+    current_chunk = []
 
-    start = 0
+    for paragraph in paragraphs:
 
-    while start < len(words):
-        end = start + chunk_size
+        words = paragraph.split()
+        current_words = " ".join(current_chunk).split()
 
-        chunk = " ".join(words[start:end])
-        chunks.append(chunk)
+        if len(current_words) + len(words) <= chunk_size:
+            current_chunk.append(paragraph)
 
-        start += chunk_size - overlap
+        else:
+            if current_chunk:
+                chunks.append("\n\n".join(current_chunk))
+
+            current_chunk = [paragraph]
+
+    if current_chunk:
+        chunks.append("\n\n".join(current_chunk))
 
     return chunks
 
