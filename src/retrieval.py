@@ -11,17 +11,27 @@ def search_documents(question):
         n_results=10
     )
 
+    retrieved_chunks = []
+
     for i in range(len(results["documents"][0])):
 
-        print("\nResult:", i + 1)
+        retrieved_chunks.append({
+            "document": results["metadatas"][0][i]["document"],
+            "content": results["documents"][0][i]
+        })
 
-        print("Source:", results["metadatas"][0][i]["document"])
-
-        print("Content:", results["documents"][0][i])
+    return retrieved_chunks
 
 
 if __name__ == "__main__":
 
     question = input("Enter your question: ")
 
-    search_documents(question)
+    retrieved_chunks = search_documents(question)
+
+    print("\nRetrieved Results:")
+
+    for chunk in retrieved_chunks:
+
+        print("\nSource:", chunk["document"])
+        print("Content:", chunk["content"])
